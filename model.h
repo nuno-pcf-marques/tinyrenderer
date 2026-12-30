@@ -2,14 +2,7 @@
 #include <string>
 #include <vector>
 #include <fstream>
-#include <cmath>
-#include "tgaimage.h"
-
-struct Vertex {
-    double x;
-    double y;
-    double z;
-};
+#include "vec.h"
 
 struct Triangle {
     int v1_index;
@@ -54,7 +47,7 @@ class Model {
             }
         };
 
-        const std::vector<Vertex> &get_vertexes() const {
+        const std::vector<vec3> &get_vertexes() const {
             return m_vertexes;
         }
 
@@ -62,12 +55,12 @@ class Model {
             return m_triangles;
         }
     private:
-        std::vector<Vertex> m_vertexes;
+        std::vector<vec3> m_vertexes;
         std::vector<Triangle> m_triangles;
 
         void parse_cmd(const std::string &cmd, const std::vector<std::string> &params) {
             if (cmd == "v") {
-                m_vertexes.push_back(Vertex{std::stod(params[0]), std::stod(params[1]), std::stod(params[2])});
+                m_vertexes.push_back(vec3{std::stod(params[0]), std::stod(params[1]), std::stod(params[2])});
             } else if (cmd == "f") {
                 std::vector<std::string> vertex_indexes;
                 for (auto v = params.begin(); v < params.end(); v++) {
